@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard – Secure Portal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-overlay"></div>
+
+  <div class="dashboard-shell">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar glass">
+      <div class="dash-user-block">
+        <div class="dash-avatar" id="dashAvatar">M</div>
+        <div>
+          <h2 id="dashUsername">User</h2>
+          <p id="dashRole">Role: user</p>
+        </div>
+      </div>
+
+      <nav class="dash-nav" id="dashNav">
+        <button class="dash-nav-item active" data-view="overview">Overview</button>
+        <button class="dash-nav-item" data-view="security">Security</button>
+        <button class="dash-nav-item" data-view="activity">Activity</button>
+      </nav>
+
+      <button id="logoutBtn" class="dash-logout-btn">Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-main glass">
+      <header class="dash-header">
+        <div>
+          <h1 id="dashWelcome">Welcome back, <span id="dashUsernameBig">User</span> 👋</h1>
+          <p>Your session is protected with hashed passwords and JWT-based authentication.</p>
+        </div>
+        <div class="dash-tag" title="Authentication status">
+          <span class="dot-online"></span>
+          <span id="dashStatusText">Authenticated</span>
+        </div>
+      </header>
+
+      <section class="dash-grid">
+        <!-- Overview -->
+        <article class="dash-card view-card" id="view-overview" data-view="overview">
+          <h3>Security Status</h3>
+          <p class="dash-metric">Good</p>
+          <ul class="dash-list">
+            <li>Passwords stored using bcrypt hashing</li>
+            <li>Session managed via JWT in Authorization header</li>
+            <li>Protected routes available only after login</li>
+          </ul>
+        </article>
+
+        <!-- Security -->
+        <article class="dash-card view-card" id="view-security" data-view="security" style="display:none;">
+          <h3>Security</h3>
+          <p class="dash-subtext">Change your password, review recent sessions, and enable additional protections.</p>
+
+          <div class="security-block">
+            <h4>Change password</h4>
+            <p class="dash-subtext">Use the Update Password action in Quick Actions to change your account password.</p>
+          </div>
+
+          <div class="security-block">
+            <h4>Recent sessions</h4>
+            <p class="dash-subtext">No suspicious logins detected.</p>
+          </div>
+        </article>
+
+        <!-- Activity -->
+        <article class="dash-card view-card" id="view-activity" data-view="activity" style="display:none;">
+          <h3>Activity</h3>
+          <p class="dash-subtext">A quick timeline of recent actions (logins, password changes, updates).</p>
+
+          <ul class="dash-list" id="activityList">
+            <li>No activity recorded yet.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- QUICK ACTIONS RIGHT COLUMN -->
+    <aside class="dash-quick glass">
+      <header style="padding:14px 18px;">
+        <h3 style="margin:0 0 6px 0">Quick Actions</h3>
+        <p style="margin:0;font-size:13px;color:var(--text-muted)">Fast access to profile & security</p>
+      </header>
+
+      <div class="quick-body" style="padding:14px 18px;">
+        <button class="pill-btn quick-btn" id="viewProfileBtn">View Profile</button>
+        <button class="pill-btn quick-btn" id="updatePasswordBtn">Update Password</button>
+        <button class="pill-btn quick-btn" id="securityTipsBtn">Security Tips</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== Modals ===== -->
+  <div id="modalRoot"></div>
+
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

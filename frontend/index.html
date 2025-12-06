@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Login & Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="curved-shape"></div>
+    <div class="curved-shape2"></div>
+
+    <!-- ============ LOGIN BOX ============ -->
+    <div class="form-box Login">
+      <h2 class="animation" style="--D:0; --S:21">Login</h2>
+      <form id="loginForm">
+        <div class="input-box animation" style="--D:1; --S:22">
+          <input type="text" id="loginUsername" name="username" required />
+          <label for="loginUsername">Username</label>
+          <box-icon type="solid" name="user" color="gray"></box-icon>
+        </div>
+
+        <div class="input-box animation" style="--D:2; --S:23">
+          <input type="password" id="loginPassword" name="password" required />
+          <label for="loginPassword">Password</label>
+          <box-icon name="lock-alt" type="solid" color="gray"></box-icon>
+        </div>
+
+        <p id="loginError" class="error-message animation" style="--D:3; --S:24"></p>
+        <p id="loginSuccess" class="success-message animation" style="--D:3; --S:24"></p>
+
+        <div class="input-box animation" style="--D:4; --S:25">
+          <button class="btn" type="submit">Login</button>
+        </div>
+
+        <div class="regi-link animation" style="--D:5; --S:26">
+          <p>Don't have an account? <br /><a href="#" class="SignUpLink">Sign Up</a></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="info-content Login">
+      <h2 class="animation" style="--D:0; --S:20">WELCOME BACK!</h2>
+      <p class="animation" style="--D:1; --S:21">
+        We are happy to have you with us again. Your password is securely hashed on our servers and protected using standard authentication mechanisms.
+      </p>
+    </div>
+
+    <!-- ============ REGISTER BOX ============ -->
+    <div class="form-box Register">
+      <h2 class="animation" style="--li:17; --S:0">Register</h2>
+      <form id="registerForm">
+        <div class="input-box animation" style="--li:18; --S:1">
+          <input type="text" id="regUsername" name="username" required />
+          <label for="regUsername">Username</label>
+          <box-icon type="solid" name="user" color="gray"></box-icon>
+        </div>
+
+        <div class="input-box animation" style="--li:19; --S:2">
+          <input type="email" id="regEmail" name="email" required />
+          <label for="regEmail">Email</label>
+          <box-icon name="envelope" type="solid" color="gray"></box-icon>
+        </div>
+
+        <div class="input-box animation" style="--li:19; --S:3">
+          <input type="password" id="regPassword" name="password" required />
+          <label for="regPassword">Password</label>
+          <box-icon name="lock-alt" type="solid" color="gray"></box-icon>
+        </div>
+
+        <p id="registerError" class="error-message animation" style="--li:20; --S:4"></p>
+        <p id="registerSuccess" class="success-message animation" style="--li:20; --S:4"></p>
+
+        <div class="input-box animation" style="--li:21; --S:5">
+          <button class="btn" type="submit">Register</button>
+        </div>
+
+        <div class="regi-link animation" style="--li:22; --S:6">
+          <p>Already have an account? <br /><a href="#" class="SignInLink">Sign In</a></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="info-content Register">
+      <h2 class="animation" style="--li:17; --S:0">SECURE ACCOUNT!</h2>
+      <p class="animation" style="--li:18; --S:1">
+        Your password is never stored in plain text. We hash it using industry-standard algorithms (bcrypt) and protect your account with secure sessions.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+</body>
+</html>
